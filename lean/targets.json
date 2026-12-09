@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-125354-DA3B-NhanSmallFieldTriangularReversibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each field $F\\in\\{\\mathbb F_2,\\mathbb F_3\\}$, do there exist matrices $A,P\\in GL_{\\mathrm{cf}}(F)$ such that both are lower triangular, every diagonal entry of $A$ is $1$, and $PAP^{-1}=A^{-1}$, but $A$ cannot be written as a product of two involutions in $GL_{\\mathrm{cf}}(F)$?",
+          "title": "Nhan’s triangular reversibility question over F₂ and F₃",
+          "value": "These are the two remaining field sizes for the existence of a lower unitriangular automorphism that is reversible by a lower triangular automorphism and admits no two-involution factorization in the full group."
+        },
+        "zh": {
+          "statement": "对每个域 $F\\in\\{\\mathbb F_2,\\mathbb F_3\\}$，是否存在矩阵 $A,P\\in GL_{\\mathrm{cf}}(F)$，使得二者均为下三角矩阵，$A$ 的所有对角元均为 $1$，且 $PAP^{-1}=A^{-1}$，但 $A$ 无法写成 $GL_{\\mathrm{cf}}(F)$ 中两个对合的乘积？",
+          "title": "Nhan 在 F₂ 和 F₃ 上的下三角矩阵可逆共轭问题",
+          "value": "这两种域补全了定理 A 的存在性问题，确定下单位三角自同构能否由下三角自同构共轭到其逆、同时无法在全群中分解成两个对合的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pham The Nhan"
+        ],
+        "locator": "Section 1, p. 2, first paragraph after Theorem A, “leaves the cases F₂ and F₃ open.” Theorem A on the same page gives the existence assertion for fields with at least four elements.",
+        "path": "README.md",
+        "prior_credit": "Nhan’s Theorem A constructs examples over fields with at least four elements and leaves the two smaller fields open. TrureTuring’s SmallFieldTriangularReversibility.result supplies a pair of common period six over each of the two fields, establishing the existence assertion.",
+        "revision": "7659ca1a10a7d0b49920f4be17eaaf052cac071c",
+        "sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b"
+      },
+      "state": "preparing",
+      "target_digest": "3c65a716d8cf2609b462ec226478dffbe6b254074f062fa0e08f5ecce5261b8b"
+    }
+  }
 }
