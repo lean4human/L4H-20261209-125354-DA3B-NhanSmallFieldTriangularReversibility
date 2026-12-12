@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "These are fields of exactly two and three elements. Characteristic two or three alone would give a different domain.",
+      "clause": "two-fields",
+      "conclusion": "Both instantiations of the existence predicate must hold, so one successful field case alone is insufficient.",
+      "definitions": "The prime residue fields with two and three elements represent the two fields named in the paper.",
+      "dependencies": "The frozen target uses the Mathlib residue field instances at the two prime moduli.",
+      "hypotheses": "The larger-cardinality condition of Theorem A identifies the cases already treated in the paper.",
+      "nonvacuity": "Each conjunct asks for an actual pair over a specified field and the pair must satisfy the full condition.",
+      "quantifiers": "The assertion is required in both fields, with witnesses chosen independently in the two conjuncts.",
+      "scope_and_credit": "Pham The Nhan explicitly leaves both cases open in the first paragraph after Theorem A, on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower shift example on page three shows why an invertibility requirement is essential even when the diagonal consists of ones.",
+      "clause": "column-finite-unit-group",
+      "conclusion": "The direct-sum representation gives the same matrices and group operations as the paper under its fixed standard basis.",
+      "definitions": "The standard-coordinate linear automorphisms of the algebraic direct sum identify with the units of the column-finite matrix algebra.",
+      "dependencies": "The matrix and endomorphism identification is in Section Two, subsection One, and Lean uses finitely supported functions.",
+      "hypotheses": "The use of a linear equivalence supplies invertibility in the algebra as an explicit witness requirement.",
+      "nonvacuity": "The countable direct sum contains every standard basis vector, and the identity is an automorphism over each field.",
+      "quantifiers": "The two witnesses and each possible factor belong to the unit group for the single field under consideration.",
+      "scope_and_credit": "The countable column-finite unit group is precisely the ambient group used in the existential assertion of Theorem A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based shift preserves strict row-column order. It also retains the first row and column from the paper.",
+      "clause": "lower-triangular-witnesses",
+      "conclusion": "The two triangularity conditions set exactly the entries above the diagonal to zero.",
+      "definitions": "The entry at a row and column is the row coordinate of the image of the column basis vector.",
+      "dependencies": "The Lean helper uses the single-coordinate basis vectors. The paper describes the same condition via its tail subspaces.",
+      "hypotheses": "Both the matrix to be reversed and its reverser are assumed lower triangular in the given standard basis.",
+      "nonvacuity": "Triangularity is a restriction in one specified basis, and each witness must also be a linear automorphism.",
+      "quantifiers": "Every ordered pair of indices with row strictly smaller than column is tested for each witness.",
+      "scope_and_credit": "Theorem A requires the first matrix to lie in the lower unitriangular subgroup and the second to be invertible lower triangular.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second witness is only required to be invertible lower triangular. Its diagonal entries are not fixed to one.",
+      "clause": "unit-diagonal",
+      "conclusion": "The diagonal condition makes the first witness lower unitriangular as specified by Theorem A.",
+      "definitions": "Evaluating the image of each standard basis vector at its own index reads exactly the corresponding diagonal entry.",
+      "dependencies": "The basis vectors are finitely supported single-coordinate functions over the chosen residue field.",
+      "hypotheses": "The first witness already belongs to the full unit group and is lower triangular.",
+      "nonvacuity": "Diagonal entries equal to one alone do not ensure invertibility in the countably infinite column-finite algebra.",
+      "quantifiers": "The requirement ranges over every diagonal index of the first witness in each field.",
+      "scope_and_credit": "Section One defines the lower unitriangular subgroup and Theorem A places the first witness in it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement places no involution condition on the reverser. Both occurrences of inverse are group inverses.",
+      "clause": "inverse-conjugacy",
+      "conclusion": "Conjugating the first matrix by the second yields the inverse of the first matrix, in the exact direction written in Theorem A.",
+      "definitions": "Multiplication of the linear equivalences is composition in the same order as matrix multiplication.",
+      "dependencies": "The multiplication and inverse operations on the Lean linear equivalences supply the same group operations under the basis identification.",
+      "hypotheses": "The reverser is an invertible lower triangular matrix, and both inverses exist in the column-finite unit group.",
+      "nonvacuity": "A candidate that is not conjugate to its inverse by the designated reverser fails this equality even when it is unitriangular.",
+      "quantifiers": "The conjugation relation is an equality between whole automorphisms for the specific existential pair in each field.",
+      "scope_and_credit": "This equality is the reversibility clause in Theorem A on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is eligible as an involution, since the source requires square one and gives no exact-order condition.",
+      "clause": "square-one-involutions",
+      "conclusion": "The target excludes a factorization into two elements whose squares are the identity.",
+      "definitions": "The square of each potential involution is the group identity, which is the identity automorphism in Lean.",
+      "dependencies": "The source convention is given in the opening paragraph of Section One, and the Lean equality uses the same unit as the group law.",
+      "hypotheses": "The only conditions on a potential factor apart from group membership are those imposed by the asserted factorization.",
+      "nonvacuity": "The factor class is nonempty because it includes the identity. A square-one first witness would be excluded by multiplying it by the identity.",
+      "quantifiers": "The square-one condition is imposed individually on both potential factors within the negated existential.",
+      "scope_and_credit": "Pham The Nhan defines the word involution by the square-one condition on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Restrictions on the two witnesses do not narrow the domain of the excluded factorization.",
+      "clause": "full-group-exclusion",
+      "conclusion": "The product equality to the first matrix is ruled out for all permitted factor pairs, matching the negative clause of Theorem A.",
+      "definitions": "The two factors are linear equivalences over the same field as the first witness. Their ordered composition is their matrix product.",
+      "dependencies": "Section Two, subsection One identifies the full group. The proof uses symmetry of the alleged factorization equality to apply the upstream exclusion.",
+      "hypotheses": "Neither factor is assumed lower triangular or periodic. The two square-one equations and the product equation define the excluded event.",
+      "nonvacuity": "The identity tuple satisfies the square-one equations. The exclusion has concrete content and is not an implication over an empty group.",
+      "quantifiers": "The negation scopes over the existence of any two factors in the full automorphism group of the selected direct sum.",
+      "scope_and_credit": "Theorem A explicitly names the full column-finite group as the domain of the two-involution exclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four-periodic strengthening is separately introduced by the Moreover sentence of Theorem A.",
+      "clause": "unrestricted-period",
+      "conclusion": "A witness pair of any period suffices for this existence assertion if it meets the full-group exclusion.",
+      "definitions": "The paper defines a common period by simultaneous translation of the row and column indices for each matrix.",
+      "dependencies": "The bridge projects the field-specific witnesses and the required matrix properties from the fixed declaration, dropping its six-periodicity condition.",
+      "hypotheses": "The basic existence assertion requires invertibility, triangularity, unit diagonal for the first matrix, and inverse conjugacy.",
+      "nonvacuity": "The fixed proof supplies a six-periodic witness pair in each field that satisfies the unrestricted-period target.",
+      "quantifiers": "The field-by-field existence quantifier asks for a single suitable pair and includes no quantifier over periods.",
+      "scope_and_credit": "Nhan posed the small-field cases. The fixed Trureturing declaration answers the unrestricted component. The common period four strengthening is located in the preceding sentence of Theorem A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ed359aeab6423ec059aca64bb0e05d8bd3ce8fc524a3b9f5c01a5601abd6073",
+  "repository": "lean4human/L4H-20261209-125354-DA3B-NhanSmallFieldTriangularReversibility",
+  "reviewer_operation": "site-review-Et9GrRfZ0pp5K0lEwvW232yrA4UbqYP61cKN-GXU9_Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The main assertion of Nhan’s Theorem A, together with the following open-cases paragraph, determines the positive existence statement over both smaller fields. The opening of Section One supplies the involution convention and the algebra identification in Section Two, subsection One gives the full column-finite unit group. The eight anchored clauses retain both existential witness pairs, the triangularity and diagonal conditions, inverse conjugacy and the full-group obstruction. The theorem introduces common period four as a strengthening with its own scope.",
+  "source_digest": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each field $F\\in\\{\\mathbb F_2,\\mathbb F_3\\}$, do there exist matrices",
+      "id": "two-fields",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  nhanTriangularReversibility (ZMod 2) ∧ nhanTriangularReversibility (ZMod 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $GL_{\\mathrm{cf}}(F)$ is the group of units of the algebra of column-finite matrices indexed by $\\{1,2,\\ldots\\}$. Each column has finite support, and both a matrix in the group and its inverse act on the countable direct sum of copies of $F$.",
+      "id": "column-finite-unit-group",
+      "lean_fragment": "  ∃ A P : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that both are lower triangular",
+      "id": "lower-triangular-witnesses",
+      "lean_fragment": "def nhanLowerTriangular {F : Type} [Field F] (T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F)) : Prop :=\n  ∀ i j : ℕ, i < j → T (Finsupp.single j 1) i = 0\n\n/-- The existence assertion of Theorem A over a specified field, with unrestricted period. -/\ndef nhanTriangularReversibility (F : Type) [Field F] : Prop :=\n  ∃ A P : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F),\n    nhanLowerTriangular A ∧\n    (∀ j : ℕ, A (Finsupp.single j 1) j = 1) ∧\n    nhanLowerTriangular P ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every diagonal entry of $A$ is $1$",
+      "id": "unit-diagonal",
+      "lean_fragment": "    (∀ j : ℕ, A (Finsupp.single j 1) j = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$PAP^{-1}=A^{-1}$",
+      "id": "inverse-conjugacy",
+      "lean_fragment": "    P * A * P⁻¹ = A⁻¹ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An involution is a group element $S$ satisfying $S^2=I$. The two putative factors range over the full group.",
+      "id": "square-one-involutions",
+      "lean_fragment": "    ¬ ∃ S T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F), S * S = 1 ∧ T * T = 1 ∧ A = S * T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "but $A$ cannot be written as a product of two involutions in $GL_{\\mathrm{cf}}(F)$",
+      "id": "full-group-exclusion",
+      "lean_fragment": "    ¬ ∃ S T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F), S * S = 1 ∧ T * T = 1 ∧ A = S * T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question concerns existence with unrestricted period.",
+      "id": "unrestricted-period",
+      "lean_fragment": "  ∃ A P : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F),\n    nhanLowerTriangular A ∧\n    (∀ j : ℕ, A (Finsupp.single j 1) j = 1) ∧\n    nhanLowerTriangular P ∧\n    P * A * P⁻¹ = A⁻¹ ∧\n    ¬ ∃ S T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F), S * S = 1 ∧ T * T = 1 ∧ A = S * T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7659ca1a10a7d0b49920f4be17eaaf052cac071c",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for a separate pair of triangular automorphisms over each of the two fields. In each pair the unitriangular member is conjugate to its inverse by the other, and admits no two-involution factorization in the full group. The existence assertion allows any period.",
+      "credit": "Pham The Nhan stated the two remaining cases after Theorem A. The fixed Trureturing result supplies a pair of common period six in each field and thereby answers the unrestricted existence question.",
+      "motivation": "Pham The Nhan distinguished conjugacy to the inverse from factorization into two involutions for countably infinite matrices. His main theorem treats fields of at least four elements, leaving the fields of two and three elements open.",
+      "statement": "For each field $F\\in\\{\\mathbb F_2,\\mathbb F_3\\}$, do there exist matrices $A,P\\in GL_{\\mathrm{cf}}(F)$ such that both are lower triangular, every diagonal entry of $A$ is $1$, and $PAP^{-1}=A^{-1}$, but $A$ cannot be written as a product of two involutions in $GL_{\\mathrm{cf}}(F)$?",
+      "title": "Nhan’s triangular reversibility question over F₂ and F₃"
+    },
+    "zh": {
+      "contribution": "形式化目标要求在两种域上各找一对下三角自同构。其中的下单位三角自同构由另一个共轭到其逆，且无法在整个自同构群中分解为两个对合的乘积。见证的周期不限。",
+      "credit": "Pham The Nhan 在定理 A 后指出这两种待解情形。固定版本的 Trureturing 定理在每种域上各给出一对共同周期为六的见证，从而回答了周期不限的存在性问题。",
+      "motivation": "Pham The Nhan 研究可数无穷维空间中与逆共轭和分解为两个对合的区别。他的定理覆盖至少有四个元素的域，并留下两元素域和三元素域两种情形。",
+      "statement": "对每个域 $F\\in\\{\\mathbb F_2,\\mathbb F_3\\}$，是否存在矩阵 $A,P\\in GL_{\\mathrm{cf}}(F)$，使得二者均为下三角矩阵，$A$ 的所有对角元均为 $1$，且 $PAP^{-1}=A^{-1}$，但 $A$ 无法写成 $GL_{\\mathrm{cf}}(F)$ 中两个对合的乘积？",
+      "title": "Nhan 在 F₂ 和 F₃ 上的下三角矩阵可逆共轭问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-125354-DA3B-NhanSmallFieldTriangularReversibility",
+  "review_scope": {
+    "boundary_cases": "Lean starts at index zero, which corresponds to index one in the paper. The diagonal condition applies only to the first witness. The involution convention includes the identity.",
+    "correspondence": {
+      "conclusion": "The second witness conjugates the first witness to its inverse. There is no pair of involutions in the full column-finite unit group whose ordered product equals the first witness.",
+      "correspondence": "Adding one to each Lean index gives the positive indices of the paper. The Lean conjunction asks for witnesses in both fields and encodes conjugation and the exclusion using composition of linear equivalences.",
+      "definitions": "The column-finite unit group is the automorphism group of a countable algebraic direct sum. Entries are coordinates of images of standard basis vectors. An involution is an element whose square is the identity.",
+      "hypotheses": "For each of the two fields the witnesses are invertible and lower triangular. The first witness has diagonal constantly one. The indices range over the entire countable basis.",
+      "reviewer": "site-review-Et9GrRfZ0pp5K0lEwvW232yrA4UbqYP61cKN-GXU9_Q",
+      "scope": "The target formalizes the unrestricted existence clause in the two cases named after Theorem A. The common period four strengthening defines a narrower question in each field.",
+      "source_statement": "Section One, printed page two, states the base existence assertion in Theorem A and explicitly leaves the two smaller fields open in the first paragraph after the theorem."
+    },
+    "dependencies": "The frozen target uses Mathlib linear equivalences, finitely supported sequences and residue fields. The countable direct-sum identification is established in Section Two, subsection One. The later solution is separate evidence.",
+    "domains": "The witnesses and potential factors act on finitely supported sequences over the selected field. Linear equivalences provide column-finite maps and column-finite inverses.",
+    "nonvacuity": "Both scalar fields exist with their stated sizes. The cited theorem constructs one suitable pair in each field, and the identity belongs to each full group of candidate factors.",
+    "preparer": "site-publication-7659ca1a10a7d0b49920f4be17eaaf052cac071c",
+    "reviewer": "site-review-Et9GrRfZ0pp5K0lEwvW232yrA4UbqYP61cKN-GXU9_Q",
+    "source_sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b",
+    "target_digest": "3c65a716d8cf2609b462ec226478dffbe6b254074f062fa0e08f5ecce5261b8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pham The Nhan"
+    ],
+    "locator": "Section 1, p. 2, first paragraph after Theorem A, “leaves the cases F₂ and F₃ open.” Theorem A on the same page gives the existence assertion for fields with at least four elements.",
+    "path": "README.md",
+    "prior_credit": "Nhan’s Theorem A constructs examples over fields with at least four elements and leaves the two smaller fields open. TrureTuring’s SmallFieldTriangularReversibility.result supplies a pair of common period six over each of the two fields, establishing the existence assertion.",
+    "revision": "7659ca1a10a7d0b49920f4be17eaaf052cac071c",
+    "sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b"
+  },
+  "source_digest": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b",
+  "sources": {
+    "README.md": {
+      "sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Module.Equiv.Basic\nimport Mathlib.Algebra.Field.ZMod\nimport Mathlib.LinearAlgebra.Finsupp.Defs\n\n/-- The entries above the diagonal vanish in the standard basis of the direct sum. -/\ndef nhanLowerTriangular {F : Type} [Field F] (T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F)) : Prop :=\n  ∀ i j : ℕ, i < j → T (Finsupp.single j 1) i = 0\n\n/-- The existence assertion of Theorem A over a specified field, with unrestricted period. -/\ndef nhanTriangularReversibility (F : Type) [Field F] : Prop :=\n  ∃ A P : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F),\n    nhanLowerTriangular A ∧\n    (∀ j : ℕ, A (Finsupp.single j 1) j = 1) ∧\n    nhanLowerTriangular P ∧\n    P * A * P⁻¹ = A⁻¹ ∧\n    ¬ ∃ S T : (ℕ →₀ F) ≃ₗ[F] (ℕ →₀ F), S * S = 1 ∧ T * T = 1 ∧ A = S * T\n\n/-- Nhan, arXiv:2611.31887v1, §1, p. 2, the two fields left open after Theorem A. -/\ndef wishpool_target_prop : Prop :=\n  nhanTriangularReversibility (ZMod 2) ∧ nhanTriangularReversibility (ZMod 3)\n",
+    "state": "preparing",
+    "target_digest": "3c65a716d8cf2609b462ec226478dffbe6b254074f062fa0e08f5ecce5261b8b"
+  },
+  "target_id": "proposition"
+}
