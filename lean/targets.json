@@ -24,6 +24,30 @@
           "value": "这两种域补全了定理 A 的存在性问题，确定下单位三角自同构能否由下三角自同构共轭到其逆、同时无法在全群中分解成两个对合的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "Lean starts at index zero, which corresponds to index one in the paper. The diagonal condition applies only to the first witness. The involution convention includes the identity.",
+        "correspondence": {
+          "conclusion": "The second witness conjugates the first witness to its inverse. There is no pair of involutions in the full column-finite unit group whose ordered product equals the first witness.",
+          "correspondence": "Adding one to each Lean index gives the positive indices of the paper. The Lean conjunction asks for witnesses in both fields and encodes conjugation and the exclusion using composition of linear equivalences.",
+          "definitions": "The column-finite unit group is the automorphism group of a countable algebraic direct sum. Entries are coordinates of images of standard basis vectors. An involution is an element whose square is the identity.",
+          "hypotheses": "For each of the two fields the witnesses are invertible and lower triangular. The first witness has diagonal constantly one. The indices range over the entire countable basis.",
+          "reviewer": "site-review-Et9GrRfZ0pp5K0lEwvW232yrA4UbqYP61cKN-GXU9_Q",
+          "scope": "The target formalizes the unrestricted existence clause in the two cases named after Theorem A. The common period four strengthening defines a narrower question in each field.",
+          "source_statement": "Section One, printed page two, states the base existence assertion in Theorem A and explicitly leaves the two smaller fields open in the first paragraph after the theorem."
+        },
+        "dependencies": "The frozen target uses Mathlib linear equivalences, finitely supported sequences and residue fields. The countable direct-sum identification is established in Section Two, subsection One. The later solution is separate evidence.",
+        "domains": "The witnesses and potential factors act on finitely supported sequences over the selected field. Linear equivalences provide column-finite maps and column-finite inverses.",
+        "evidence": {
+          "audit_sha256": "8b6cff9df3b8936810e53178184418a431d5345c62dd4541b8e5d00b3f8ea0d9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ed359aeab6423ec059aca64bb0e05d8bd3ce8fc524a3b9f5c01a5601abd6073"
+        },
+        "nonvacuity": "Both scalar fields exist with their stated sizes. The cited theorem constructs one suitable pair in each field, and the identity belongs to each full group of candidate factors.",
+        "preparer": "site-publication-7659ca1a10a7d0b49920f4be17eaaf052cac071c",
+        "reviewer": "site-review-Et9GrRfZ0pp5K0lEwvW232yrA4UbqYP61cKN-GXU9_Q",
+        "source_sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b",
+        "target_digest": "3c65a716d8cf2609b462ec226478dffbe6b254074f062fa0e08f5ecce5261b8b"
+      },
       "source": {
         "authors": [
           "Pham The Nhan"
@@ -34,7 +58,7 @@
         "revision": "7659ca1a10a7d0b49920f4be17eaaf052cac071c",
         "sha256": "852775c57d636ea53c12a7cc7e11928c3f9cbfd060902b5a06a3a1f46455859b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c65a716d8cf2609b462ec226478dffbe6b254074f062fa0e08f5ecce5261b8b"
     }
   }
